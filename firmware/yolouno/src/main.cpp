@@ -12,7 +12,7 @@ bool lamp, fan, pump, dhtOk, busReady, lcdReady;
 float temperature, humidity;
 
 uint32_t sequence, lastSample;
-char bootId[9], apPassword[17];
+char bootId[9], apPassword[8];
 struct Cached {
   String id, method, params;
   JsonDocument ack;
@@ -201,7 +201,7 @@ void setup() {
   }
   WiFi.mode(WIFI_AP_STA);
   snprintf(bootId,sizeof bootId,"%08lx",(unsigned long)esp_random());
-  snprintf(apPassword,sizeof apPassword,"%08lx%08lx",(unsigned long)esp_random(),(unsigned long)esp_random());
+  sprintf(apPassword, "12345678");
   bool apReady=WiFi.softAP("SmartRoom-YoloUNO",apPassword,settings::channel);
   bool radioReady=linkio::begin(settings::bridgeMac);
   web.on("/",HTTP_GET,[]{ web.send_P(200,"text/html; charset=utf-8",page); });
