@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Room Gateway</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Smart Room</h1>
+      <p class="sub" id="device-line">room-01</p>
+    </div>
+    <div class="badges" aria-label="Trạng thái kết nối">
+      <span class="badge" id="b-node">ESP biên</span>
+      <span class="badge" id="b-bridge">Bridge UART</span>
+      <span class="badge" id="b-mqtt">CoreIoT MQTT</span>
+      <button class="ghost" id="theme" type="button" aria-label="Đổi giao diện sáng/tối">Sáng/Tối</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel climate" aria-labelledby="h-climate">
+      <h2 id="h-climate">Khí hậu phòng</h2>
+      <div class="readouts">
+        <div>
+          <div class="num"><span id="temp">--</span><small>°C</small></div>
+          <div class="cap">Nhiệt độ</div>
+        </div>
+        <div>
+          <div class="num"><span id="hum">--</span><small>%</small></div>
+          <div class="cap">Độ ẩm</div>
+        </div>
+        <p class="seen" id="seen">Chưa nhận dữ liệu</p>
+      </div>
+      <canvas id="chart" height="220" role="img" aria-label="Biểu đồ nhiệt độ và độ ẩm gần đây"></canvas>
+      <p class="legend"><i class="k t"></i>Nhiệt độ (°C) <i class="k h"></i>Độ ẩm (%)</p>
+    </section>
+
+    <section class="panel controls" aria-labelledby="h-ctl">
+      <h2 id="h-ctl">Điều khiển</h2>
+      <ul id="switches"></ul>
+      <p class="note" id="ctl-msg" role="status"></p>
+    </section>
+
+    <section class="panel log" aria-labelledby="h-log">
+      <div class="log-head">
+        <h2 id="h-log">Nhật ký sự kiện</h2>
+        <label>Nhóm
+          <select id="cat">
+            <option value="">Tất cả</option>
+            <option>RPC</option><option>ACTUATOR</option><option>SERIAL</option>
+            <option>MQTT</option><option>SYSTEM</option>
+          </select>
+        </label>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Giờ</th><th>Mức</th><th>Nhóm</th><th>Nội dung</th></tr></thead>
+          <tbody id="events"><tr><td colspan="4" class="empty">Chưa có sự kiện.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
